@@ -1,0 +1,156 @@
+:root {
+    --bg-color: #0d0d15;
+    --grid-color: #1a1a2e;
+    --snake-head: #00ff88;
+    --snake-body: #00cc6a;
+    --food-color: #ff0055;
+    --text-color: #ffffff;
+    --accent-color: #00ff88;
+    --overlay-bg: rgba(13, 13, 21, 0.85);
+    --font-primary: 'Orbitron', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    width: 100%;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px var(--accent-color);
+    letter-spacing: 2px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    width: 400px;
+    margin: 0 auto;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--grid-color);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 120px;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 5px;
+}
+
+#score, #high-score {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.canvas-wrapper {
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.15);
+    border-radius: 4px;
+}
+
+canvas {
+    background-color: var(--grid-color);
+    display: block;
+    border: 2px solid #333;
+    border-radius: 4px;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--overlay-bg);
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    text-shadow: 0 0 20px var(--accent-color);
+}
+
+.overlay p {
+    font-size: 1.2rem;
+    animation: pulse 1.5s infinite;
+}
+
+button {
+    background: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 12px 30px;
+    font-family: var(--font-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.controls-hint {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.controls-hint span {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
